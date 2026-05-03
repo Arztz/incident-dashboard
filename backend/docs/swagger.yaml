@@ -1,0 +1,1298 @@
+basePath: /
+definitions:
+  cmd_server.HealthResponse:
+    properties:
+      status:
+        type: string
+      version:
+        type: string
+    type: object
+  incident-dashboard_internal_models.CreateIncidentRequest:
+    properties:
+      affected_service:
+        type: string
+      assigned_to:
+        type: string
+      description:
+        type: string
+      priority:
+        type: string
+      resolution:
+        type: string
+      resolved_at:
+        type: string
+      severity:
+        type: string
+      status:
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+    type: object
+  incident-dashboard_internal_models.CreateSkillRequest:
+    properties:
+      category:
+        type: string
+      content:
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+    type: object
+  incident-dashboard_internal_models.Incident:
+    properties:
+      affected_service:
+        type: string
+      assigned_to:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      priority:
+        type: string
+      resolution:
+        type: string
+      resolved_at:
+        type: string
+      severity:
+        type: string
+      status:
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  incident-dashboard_internal_models.IncidentListResponse:
+    properties:
+      incidents:
+        items:
+          $ref: '#/definitions/incident-dashboard_internal_models.Incident'
+        type: array
+      page:
+        type: integer
+      page_size:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  incident-dashboard_internal_models.Skill:
+    properties:
+      author:
+        type: string
+      category:
+        type: string
+      content:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  incident-dashboard_internal_models.SkillListResponse:
+    properties:
+      page:
+        type: integer
+      page_size:
+        type: integer
+      skills:
+        items:
+          $ref: '#/definitions/incident-dashboard_internal_models.Skill'
+        type: array
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  incident-dashboard_internal_models.UpdateIncidentRequest:
+    properties:
+      affected_service:
+        type: string
+      assigned_to:
+        type: string
+      description:
+        type: string
+      priority:
+        type: string
+      resolution:
+        type: string
+      resolved_at:
+        type: string
+      severity:
+        type: string
+      status:
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+    type: object
+  incident-dashboard_internal_models.UpdateSkillRequest:
+    properties:
+      category:
+        type: string
+      content:
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+    type: object
+  incident-dashboard_internal_models.UserResponse:
+    properties:
+      avatar_url:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      role:
+        type: string
+    type: object
+  internal_handlers.FullTextStats:
+    description: Full-text search index statistics
+    properties:
+      indexed_incidents:
+        type: integer
+      indexed_skills:
+        type: integer
+    type: object
+  internal_handlers.LinkSkillRequest:
+    description: Request body for linking a skill to an incident
+    properties:
+      skill_id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+    type: object
+  internal_handlers.LoginRequest:
+    description: Login credentials for email/password or Google OAuth
+    properties:
+      avatar_url:
+        type: string
+      email:
+        type: string
+      google_id:
+        type: string
+      name:
+        type: string
+      password:
+        type: string
+    type: object
+  internal_handlers.LoginResponse:
+    description: Response containing JWT token and user profile
+    properties:
+      token:
+        type: string
+      user:
+        $ref: '#/definitions/incident-dashboard_internal_models.UserResponse'
+    type: object
+  internal_handlers.RegisterRequest:
+    description: Registration data for creating a new user account
+    properties:
+      avatar_url:
+        example: https://example.com/avatar.jpg
+        type: string
+      email:
+        example: user@example.com
+        type: string
+      name:
+        example: John Doe
+        type: string
+      password:
+        example: securepassword123
+        type: string
+    type: object
+  internal_handlers.RelatedIncidentResult:
+    description: A single related incident result
+    properties:
+      excerpt:
+        type: string
+      id:
+        type: string
+      metadata:
+        additionalProperties: true
+        type: object
+      score:
+        type: number
+      title:
+        type: string
+    type: object
+  internal_handlers.RelatedIncidentsResponse:
+    description: Response containing incidents similar to the source incident
+    properties:
+      results:
+        items:
+          $ref: '#/definitions/internal_handlers.RelatedIncidentResult'
+        type: array
+      searched_at:
+        type: string
+      source_id:
+        type: string
+      source_title:
+        type: string
+      total:
+        type: integer
+    type: object
+  internal_handlers.SearchStatsResponse:
+    description: Search index statistics
+    properties:
+      full_text:
+        $ref: '#/definitions/internal_handlers.FullTextStats'
+      semantic:
+        $ref: '#/definitions/internal_handlers.SemanticStats'
+    type: object
+  internal_handlers.SemanticStats:
+    description: Semantic search index statistics
+    properties:
+      indexed_incidents:
+        type: integer
+      indexed_skills:
+        type: integer
+      vector_size:
+        type: integer
+    type: object
+  internal_handlers.SuggestionsResponse:
+    description: Auto-complete suggestions response
+    properties:
+      suggestions:
+        items:
+          type: string
+        type: array
+    type: object
+  internal_handlers.UnifiedSearchMetadata:
+    description: Metadata about the search execution
+    properties:
+      full_text_results:
+        type: integer
+      semantic_results:
+        type: integer
+    type: object
+  internal_handlers.UnifiedSearchResponse:
+    description: Response containing unified search results with combined scoring
+    properties:
+      metadata:
+        $ref: '#/definitions/internal_handlers.UnifiedSearchMetadata'
+      query:
+        type: string
+      results:
+        items:
+          $ref: '#/definitions/internal_handlers.UnifiedSearchResult'
+        type: array
+      searched_at:
+        type: string
+      total:
+        type: integer
+    type: object
+  internal_handlers.UnifiedSearchResult:
+    description: A single result in unified search with combined scoring
+    properties:
+      excerpt:
+        type: string
+      highlight:
+        type: string
+      id:
+        type: string
+      score:
+        description: Combined score (0-1)
+        type: number
+      sources:
+        description: Which search methods contributed
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+      type:
+        description: '"incident" or "skill"'
+        type: string
+    type: object
+  internal_handlers.UserResponse:
+    description: User profile information
+    properties:
+      avatar_url:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      role:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Backend API server for the Incident Dashboard application
+  title: Incident Dashboard API
+  version: "1.0"
+paths:
+  /api/auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate user with email/password or Google OAuth
+      parameters:
+      - description: Login credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handlers.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Login successful
+          schema:
+            $ref: '#/definitions/internal_handlers.LoginResponse'
+        "400":
+          description: Invalid request body
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Invalid credentials
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Login
+      tags:
+      - auth
+  /api/auth/logout:
+    post:
+      description: Invalidate the current session
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Logout successful
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Logout
+      tags:
+      - auth
+  /api/auth/me:
+    get:
+      description: Returns the currently authenticated user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User profile
+          schema:
+            $ref: '#/definitions/internal_handlers.UserResponse'
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get current user
+      tags:
+      - auth
+  /api/auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Create a new user account
+      parameters:
+      - description: Registration data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handlers.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: User created successfully
+          schema:
+            $ref: '#/definitions/internal_handlers.LoginResponse'
+        "400":
+          description: Validation error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "409":
+          description: Email already registered
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Register
+      tags:
+      - auth
+  /api/incidents:
+    get:
+      description: Retrieve a paginated list of incidents with optional filters
+      parameters:
+      - description: Filter by status (open, investigating, resolved, closed)
+        in: query
+        name: status
+        type: string
+      - description: Filter by priority (urgent, normal)
+        in: query
+        name: priority
+        type: string
+      - description: Filter by affected service (partial match)
+        in: query
+        name: service
+        type: string
+      - description: Filter by severity (critical, high, medium, low)
+        in: query
+        name: severity
+        type: string
+      - description: 'Page number (default: 1)'
+        in: query
+        name: page
+        type: integer
+      - description: 'Page size (default: 20, max: 100)'
+        in: query
+        name: pageSize
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Paginated list of incidents
+          schema:
+            $ref: '#/definitions/incident-dashboard_internal_models.IncidentListResponse'
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: List incidents
+      tags:
+      - incidents
+    post:
+      consumes:
+      - application/json
+      description: Create a new incident
+      parameters:
+      - description: Incident data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/incident-dashboard_internal_models.CreateIncidentRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created incident
+          schema:
+            $ref: '#/definitions/incident-dashboard_internal_models.Incident'
+        "400":
+          description: Validation error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Create incident
+      tags:
+      - incidents
+  /api/incidents/{id}:
+    delete:
+      description: Delete an incident by ID
+      parameters:
+      - description: Incident ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No content
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Incident not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Delete incident
+      tags:
+      - incidents
+    get:
+      description: Retrieve a single incident by ID with linked skills
+      parameters:
+      - description: Incident ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Incident with linked skill IDs
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid incident ID
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Incident not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get incident
+      tags:
+      - incidents
+    put:
+      consumes:
+      - application/json
+      description: Update an existing incident. Supports status transitions (open
+        → investigating → resolved)
+      parameters:
+      - description: Incident ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Incident update data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/incident-dashboard_internal_models.UpdateIncidentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Updated incident
+          schema:
+            $ref: '#/definitions/incident-dashboard_internal_models.Incident'
+        "400":
+          description: Validation error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Incident not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Update incident
+      tags:
+      - incidents
+  /api/incidents/{id}/skills:
+    post:
+      consumes:
+      - application/json
+      description: Link a skill to an incident for knowledge management
+      parameters:
+      - description: Incident ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Skill link request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handlers.LinkSkillRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Skill linked successfully
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Validation error or invalid IDs
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Incident or skill not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "409":
+          description: Skill already linked
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Link skill to incident
+      tags:
+      - incidents
+  /api/incidents/{id}/skills/{skillID}:
+    delete:
+      description: Remove a skill link from an incident
+      parameters:
+      - description: Incident ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Skill ID (UUID)
+        in: path
+        name: skillID
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No content
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Unlink skill from incident
+      tags:
+      - incidents
+  /api/search:
+    get:
+      description: Perform unified search combining full-text and semantic search
+      parameters:
+      - description: Search query string
+        in: query
+        name: q
+        required: true
+        type: string
+      - description: 'Search type: incidents, skills, or all (default: all)'
+        in: query
+        name: type
+        type: string
+      - description: 'Maximum number of results (default: 20, max: 100)'
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Search results with combined scoring
+          schema:
+            $ref: '#/definitions/internal_handlers.UnifiedSearchResponse'
+        "400":
+          description: Search query required
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Search failed
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Unified search
+      tags:
+      - search
+  /api/search/related/{id}:
+    get:
+      description: Find incidents similar to the given incident using semantic search
+      parameters:
+      - description: Source incident ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 'Maximum results (default: 10, max: 50)'
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Related incidents with similarity scores
+          schema:
+            $ref: '#/definitions/internal_handlers.RelatedIncidentsResponse'
+        "400":
+          description: Invalid incident ID
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Incident not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "503":
+          description: Semantic search unavailable
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Find related incidents
+      tags:
+      - search
+  /api/search/stats:
+    get:
+      description: Returns statistics about indexed content for search
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Search index statistics
+          schema:
+            $ref: '#/definitions/internal_handlers.SearchStatsResponse'
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Failed to get statistics
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get search statistics
+      tags:
+      - search
+  /api/search/suggestions:
+    get:
+      description: Returns auto-complete suggestions based on partial query
+      parameters:
+      - description: Partial search query (min 2 characters)
+        in: query
+        name: q
+        required: true
+        type: string
+      - description: 'Maximum suggestions (default: 10, max: 20)'
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of suggestions
+          schema:
+            $ref: '#/definitions/internal_handlers.SuggestionsResponse'
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Failed to get suggestions
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get search suggestions
+      tags:
+      - search
+  /api/skills:
+    get:
+      description: Retrieve a paginated list of skills with optional filters
+      parameters:
+      - description: 'Page number (default: 1)'
+        in: query
+        name: page
+        type: integer
+      - description: 'Page size (default: 20, max: 100)'
+        in: query
+        name: pageSize
+        type: integer
+      - description: Filter by category
+        in: query
+        name: category
+        type: string
+      - description: Filter by tags (comma-separated)
+        in: query
+        name: tags
+        type: string
+      - description: Full-text search query
+        in: query
+        name: query
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Paginated list of skills
+          schema:
+            $ref: '#/definitions/incident-dashboard_internal_models.SkillListResponse'
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: List skills
+      tags:
+      - skills
+    post:
+      consumes:
+      - application/json
+      description: Create a new skill (title must be unique per BR-006)
+      parameters:
+      - description: Skill data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/incident-dashboard_internal_models.CreateSkillRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created skill
+          schema:
+            $ref: '#/definitions/incident-dashboard_internal_models.Skill'
+        "400":
+          description: Validation error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "409":
+          description: Skill with same title already exists
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Create skill
+      tags:
+      - skills
+  /api/skills/{id}:
+    delete:
+      description: Delete a skill by ID
+      parameters:
+      - description: Skill ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No content
+        "400":
+          description: Invalid skill ID
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Skill not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Delete skill
+      tags:
+      - skills
+    get:
+      description: Retrieve a single skill by ID
+      parameters:
+      - description: Skill ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Skill details
+          schema:
+            $ref: '#/definitions/incident-dashboard_internal_models.Skill'
+        "400":
+          description: Invalid skill ID
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Skill not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get skill
+      tags:
+      - skills
+    put:
+      consumes:
+      - application/json
+      description: Update an existing skill (title uniqueness enforced per BR-006)
+      parameters:
+      - description: Skill ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Skill update data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/incident-dashboard_internal_models.UpdateSkillRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Updated skill
+          schema:
+            $ref: '#/definitions/incident-dashboard_internal_models.Skill'
+        "400":
+          description: Validation error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Skill not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "409":
+          description: Skill with same title already exists
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Update skill
+      tags:
+      - skills
+  /api/skills/{id}/incidents:
+    get:
+      description: Retrieve all incidents linked to a specific skill
+      parameters:
+      - description: Skill ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of linked incidents
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid skill ID
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Skill not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get incidents for skill
+      tags:
+      - skills
+  /api/skills/from-incident/{id}:
+    post:
+      consumes:
+      - application/json
+      description: Create a new skill from a resolved incident (per BR-004)
+      parameters:
+      - description: Incident ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created skill
+          schema:
+            $ref: '#/definitions/incident-dashboard_internal_models.Skill'
+        "400":
+          description: Invalid incident ID or validation error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Not authenticated
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Incident not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "409":
+          description: Skill with generated title already exists
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Create skill from incident
+      tags:
+      - skills
+  /health:
+    get:
+      description: Returns the health status of the API server
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/cmd_server.HealthResponse'
+      summary: Health check
+      tags:
+      - health
+swagger: "2.0"
