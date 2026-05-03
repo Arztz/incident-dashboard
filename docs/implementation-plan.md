@@ -740,53 +740,58 @@ A task is considered **DONE** when all of the following are true:
 | **Knowledge gap (Go)** | Medium | Medium | Pair programming; documented code patterns |
 | **Knowledge gap (Next.js App Router)** | Low | Low | Existing experience assumed; spike if needed |
 | **Parallel task coordination** | Low | Low | Weekly sync; clear ownership of components |
+| **Role management complexity** | Low | Medium | MVP includes basic role management — admin panel assigns roles |
+
+**Note:** Added role management as MVP scope (Q1 decision). Admin assigns roles to users via admin panel. Default role is "none" (no permissions).
 
 ---
 
 ## 10. Open Questions for Dev Team
 
+*(All questions answered — updated based on stakeholder decisions)*
+
 ### Authentication & Users
 
-- [ ] **Q1:** Should user registration be open or invite-only? (Requirements say Google OAuth, first person becomes admin)
-- [ ] **Q2:** Do we need a "forgot password" flow, or just admin reset?
+- [x] **Q1:** **Google OAuth with role management**. Default role is "none" (no permissions until admin assigns). Admin sets roles from admin panel.
+- [x] **Q2:** No "forgot password" flow needed. Google OAuth handles authentication.
 
 ### Embedding & Search
 
-- [ ] **Q3:** Use OpenAI (paid, quality) or Ollama (free, local)? Decision: **Hybrid — OpenAI for prod, Ollama for dev**
-- [ ] **Q4:** What Ollama model should we use for embeddings? (Recommendation: `nomic-embed-text`)
-- [ ] **Q5:** Do we need search result caching? If so, Redis or in-memory?
+- [x] **Q3:** Embedding provider configurable via `EMBEDDING_PROVIDER` env var. User decides OpenAI or Ollama.
+- [x] **Q4:** Embedding model configurable via `OLLAMA_MODEL` env var. User can set their preferred model.
+- [x] **Q5:** In-memory caching for search results. No Redis needed.
 
 ### Development Setup
 
-- [ ] **Q6:** Local development: run all services via Docker Compose, or native + Docker for DB only?
-- [ ] **Q7:** Environment variable management: .env files per service or shared secrets via Docker Compose?
-- [ ] **Q8:** IDE setup: VSCode recommended, any required extensions?
+- [x] **Q6:** All services run via Docker Compose. No native development required.
+- [x] **Q7:** Single shared `.env` file for all services (mounted in docker-compose.yml).
+- [x] **Q8:** No specific IDE setup required. Developer discretion.
 
 ### CI/CD
 
-- [ ] **Q9:** Git workflow: GitHub Flow (main + feature branches) or trunk-based?
-- [ ] **Q10:** CI pipeline: What tests should run on PR? (unit, integration, e2e?)
-- [ ] **Q11:** Deployment: Docker Compose on single server or Kubernetes?
+- [x] **Q9:** Git workflow: **Develop + feature branches** (GitHub Flow). Main branch is stable, develop branch for integration.
+- [x] **Q10:** CI pipeline: **Unit tests only** on PR.
+- [x] **Q11:** Deployment: **Docker Compose first** (single server). Kubernetes for future scale.
 
 ### Database
 
-- [ ] **Q12:** Seed data for development: Generate fake incidents/skills or use empty DB?
-- [ ] **Q13:** Database migrations: Run automatically on startup or manually?
+- [x] **Q12:** Seed data included for development. Mock data can be removed easily (isolated in migrations).
+- [x] **Q13:** Database migrations run **automatically on startup**.
 
 ### UI/UX
 
-- [ ] **Q14:** Default theme: Light mode default, user toggleable, or follow system preference?
-- [ ] **Q15:** Skeleton loading: All pages or just critical ones?
+- [x] **Q14:** Dark/Light mode **toggleable**. User preference saved in localStorage.
+- [x] **Q15:** Skeleton loading on **all pages**.
 
 ### Documentation
 
-- [ ] **Q16:** API documentation: Swagger UI embedded or separate Postman collection?
-- [ ] **Q17:** Architecture Decision Records (ADRs): Where to store? /docs/adrs/ folder?
+- [x] **Q16:** API documentation: **Swagger UI embedded** in the application at `/api/docs`.
+- [x] **Q17:** Architecture Decision Records (ADRs): **Not needed for MVP**. Document decisions inline in code comments if needed.
 
 ### Testing
 
-- [ ] **Q18:** Testing strategy: What coverage target? (Recommendation: 80% for business logic)
-- [ ] **Q19:** E2E tests: Playwright or Cypress? (Recommendation: Playwright)
+- [x] **Q18:** Testing coverage target: **90%** for business logic.
+- [x] **Q19:** E2E tests: **Playwright**.
 
 ---
 
